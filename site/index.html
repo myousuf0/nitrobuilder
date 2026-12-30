@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NitroBuilder: a visual page builder for WordPress</title>
+<meta name="description" content="A lightweight drag and drop page builder for WordPress with 225+ widgets, a live editor and built-in Lenis smooth scroll.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236c5ce7'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f5f9;--pn:#fff;--l:#dfe3ec;--t:#1e2433;--m:#5b6478;--v:#6c5ce7;--v2:#5645d6;--a:#00c2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Figtree,system-ui,sans-serif}
+.w{max-width:1160px;margin:auto;padding:0 24px}a{color:var(--v2)}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+header{display:flex;justify-content:space-between;padding:22px 0;align-items:center}.logo{font:700 20px "Bricolage Grotesque",sans-serif}.logo b{color:var(--v)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px);margin:44px 0 18px;max-width:13em}h2{font-size:32px;margin:0 0 14px}h3{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
+.lead{max-width:37em;color:var(--m);font-size:19px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--v);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px}.btn:hover{background:var(--v2)}
+.ed{margin:48px 0 80px;background:var(--pn);border:1px solid var(--l);border-radius:14px;overflow:hidden;box-shadow:0 24px 70px #1e243322}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--l);font-size:14px}.top span{flex:1;font-weight:600}
+.ed button{font:500 14px Figtree,system-ui,sans-serif;color:var(--t);background:#f8f9fc;border:1px solid var(--l);border-radius:8px;padding:8px 12px;cursor:pointer}.ed button:hover{border-color:var(--v)}
+.ed button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}.ed button:disabled{opacity:.45;cursor:default}
+.body{display:grid;grid-template-columns:210px 1fr;min-height:430px}
+.pal{border-right:1px solid var(--l);padding:14px;display:grid;gap:8px;align-content:start}.pal p{margin:0 0 4px;font-size:14px;color:var(--m)}.pal button{text-align:left;padding:11px 12px}
+.stage{background:#e9ebf3;padding:22px;overflow:auto;max-height:520px}
+#cv{background:#fff;margin:auto;min-height:380px;padding:20px;transition:max-width .35s;max-width:100%;border-radius:4px}
+#cv.tab{max-width:560px}#cv.mob{max-width:330px}
+.el{position:relative;padding:12px;border:1.5px solid transparent;border-radius:6px}.el:hover,.el:focus-within{border-color:var(--v)}
+.el .x{position:absolute;right:6px;top:6px;padding:2px 9px;opacity:0}.el:hover .x,.el .x:focus{opacity:1}
+.el [contenteditable]{outline:0;margin:0}.el h3{font-size:30px}.el .cta{background:var(--t);color:#fff;padding:11px 20px;border-radius:8px;display:inline-block}
+.pic{height:130px;border-radius:8px;background:linear-gradient(120deg,var(--v),var(--a))}.col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.col p{background:var(--bg);padding:16px;border-radius:8px}.mob .col{grid-template-columns:1fr}
+.none{color:var(--m);text-align:center;padding:140px 20px}
+.feat{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding:0 0 80px}.feat p{margin:0;color:var(--m)}
+.dev{background:#151a24;color:#e6e9f2;border-radius:14px;padding:44px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-bottom:80px}.dev p{color:#aab2c5;margin:0}pre{margin:0;overflow:auto;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#c8f1ff}
+.inst{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:72px}.inst p,.inst li{color:var(--m)}.inst ol{padding-left:1.2em;margin:0}
+footer{border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:15px}
+@media(max-width:800px){.body,.feat,.dev,.inst{grid-template-columns:minmax(0,1fr)}.pal{border-right:0;border-bottom:1px solid var(--l);grid-template-columns:1fr 1fr}.pal p{grid-column:1/-1}.dev{padding:26px}.top{flex-wrap:wrap}.top span{flex-basis:100%}.el .x{opacity:1}h1{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){#cv{transition:none}}
+</style>
+</head>
+<body><div class="w">
+<header><div class="logo"><b>Nitro</b>Builder</div><a href="https://github.com/myousuf0/nitrobuilder">Source on GitHub</a></header>
+<main>
+<h1>Build WordPress pages by moving things around.</h1>
+<p class="lead">NitroBuilder is a full-screen visual editor with 225+ widgets. It writes CSS per element and loads scripts only for the widgets a page uses, with no jQuery on the front end.</p>
+<a class="btn" href="nitrobuilder.zip" download>Download the plugin</a>
+<div class="ed" aria-label="Mini editor demo">
+<div class="top"><span>Try a mini version</span><button data-v="" aria-pressed="true">Desktop</button><button data-v="tab" aria-pressed="false">Tablet</button><button data-v="mob" aria-pressed="false">Mobile</button><button id="undo" disabled>Undo</button></div>
+<div class="body"><div class="pal"><p>Click a widget to add it</p><button data-w="h">Heading</button><button data-w="t">Text</button><button data-w="i">Image</button><button data-w="b">Button</button><button data-w="c">Two columns</button></div>
+<div class="stage"><div id="cv"></div></div></div></div>
+<div class="feat"><div><h3>Smooth scroll included</h3><p>Lenis is built in, with a global switch, a per-page override and GSAP ScrollTrigger sync. It respects reduced-motion settings.</p></div><div><h3>Works with your stack</h3><p>WooCommerce, WPML, Polylang, Yoast, Rank Math and common form plugins have dedicated support.</p></div><div><h3>Responsive by control</h3><p>Preview and style desktop, tablet and mobile separately, with undo, drafts and a template library.</p></div></div>
+<div class="dev"><div><h2>Add your own widgets</h2><p>Extend one class, or write a declarative definition with an HTML template. Filters cover controls, rendering, queries and settings.</p></div>
+<pre>add_action( 'nitro/widgets/register',
+  function ( $manager ) {
+    // register a class that extends
+    // Nitro\Widgets\Widget_Base
+  }
+);</pre></div>
+<div class="inst"><div><h2>Install</h2><ol><li>In WordPress, open Plugins, Add New, Upload Plugin.</li><li>Choose <strong>nitrobuilder.zip</strong> and activate it.</li><li>Edit a page and click “Edit with NitroBuilder”.</li></ol></div><div><h2>Version 1.0</h2><p>This is the first release. Try it on a staging site before using it in production. It needs WordPress 6.0 and PHP 7.4 or newer, and is licensed GPL-2.0-or-later.</p></div></div>
+</main><footer>Built by Muhammad Yousuf Siddiqui</footer></div>
+<script>
+const cv=document.getElementById('cv'),un=document.getElementById('undo');
+const H={h:'<h3 contenteditable="true" spellcheck="false">Edit this heading</h3>',t:'<p contenteditable="true" spellcheck="false">Click here and type. The text updates in place, as it does in the real editor.</p>',i:'<div class="pic" role="img" aria-label="Image placeholder"></div>',b:'<span class="cta" contenteditable="true" spellcheck="false">Get started</span>',c:'<div class="col"><p contenteditable="true">First column</p><p contenteditable="true">Second column</p></div>'};
+const hist=[];const save=()=>{hist.push(cv.innerHTML);un.disabled=false};
+function empty(){const n=cv.querySelector('.none');if(!cv.querySelector('.el')&&!n)cv.innerHTML='<div class="none">Your page is empty. Add a widget.</div>';else if(cv.querySelector('.el')&&n)n.remove()}
+function add(w){const d=document.createElement('div');d.className='el';d.innerHTML=H[w]+'<button class="x" aria-label="Remove widget">×</button>';cv.append(d);empty();return d}
+add('h');add('t');add('b');
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{save();add(b.dataset.w).scrollIntoView({block:'nearest'})});
+cv.onclick=e=>{if(e.target.matches('.x')){save();e.target.parentNode.remove();empty()}};
+un.onclick=()=>{cv.innerHTML=hist.pop();un.disabled=!hist.length};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{cv.className=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script></body></html>

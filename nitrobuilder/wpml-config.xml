@@ -1,0 +1,11 @@
+<wpml-config>
+	<custom-fields>
+		<custom-field action="copy">_nitro_data</custom-field>
+		<custom-field action="copy">_nitro_data_draft</custom-field>
+		<custom-field action="copy">_nitro_assets</custom-field>
+		<custom-field action="copy">_nitro_template_type</custom-field>
+	</custom-fields>
+	<custom-types>
+		<custom-type translate="1">nitro_template</custom-type>
+	</custom-types>
+</wpml-config>

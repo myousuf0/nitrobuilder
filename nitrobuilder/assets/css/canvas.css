@@ -1,0 +1,33 @@
+/* Styles applied inside the editor canvas iframe only. */
+html.nitro-editing{scroll-behavior:auto}
+body{margin:0;background:#fff;min-height:100vh}
+#ne-root{min-height:100vh}
+#ne-root.is-empty{min-height:60vh}
+html.nitro-editing [data-nitro-anim]{opacity:1!important;transform:none!important;filter:none!important}
+html.nitro-editing .nitro-play,html.nitro-editing a,html.nitro-editing button{cursor:default}
+html.nitro-editing [data-nitro-edit]{cursor:text}
+html.nitro-editing [data-nitro-edit]:hover{outline:1px dashed rgba(108,92,231,.55);outline-offset:2px}
+html.nitro-editing [contenteditable=true]{outline:2px solid #6c5ce7!important;outline-offset:3px;min-width:1ch}
+html.nitro-editing .nitro-modal,html.nitro-editing .nitro-offcanvas,html.nitro-editing .nitro-backdrop{display:none!important}
+html.nitro-editing .nitro-float,html.nitro-editing .nitro-sn-dots,html.nitro-editing .nitro-spb-top{position:absolute!important}
+html.nitro-editing .nitro-hs-wrap{height:auto!important}
+html.nitro-editing .nitro-hs-sticky{position:relative;height:auto;overflow:auto}
+html.nitro-editing .nitro-sticky{position:relative}
+.nitro-container.ne-empty{min-height:90px;outline:1px dashed rgba(148,163,184,.7);outline-offset:-1px;display:flex;align-items:center;justify-content:center}
+.nitro-container.ne-empty::after{content:"+ drop a widget here";color:#94a3b8;font:13px system-ui,sans-serif;pointer-events:none}
+.nitro-container{min-height:24px}
+#ne-ui{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147483000;font-family:system-ui,sans-serif}
+.ne-hover,.ne-sel,.ne-line{position:absolute;display:none;pointer-events:none;box-sizing:border-box}
+.ne-hover{outline:1px solid rgba(108,92,231,.6);background:rgba(108,92,231,.04)}
+.ne-sel{outline:2px solid #6c5ce7;background:rgba(108,92,231,.05)}
+.ne-line{background:#00c2ff;border-radius:3px;box-shadow:0 0 0 2px rgba(0,194,255,.25)}
+.ne-bar{position:absolute;display:none;align-items:center;gap:2px;height:26px;padding:0 4px;background:#6c5ce7;color:#fff;border-radius:6px 6px 0 0;pointer-events:auto;font-size:11px;white-space:nowrap}
+.ne-bar.is-container{background:#0f172a}
+.ne-bar button,.ne-grip{all:unset;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;cursor:pointer;color:#fff}
+.ne-bar button:hover,.ne-grip:hover{background:rgba(255,255,255,.22)}
+.ne-bar button.del:hover{background:#ef4444}
+.ne-grip{cursor:grab}
+.ne-lbl{padding:0 6px;font-weight:600}
+.ne-bar svg{stroke:currentColor;fill:none;stroke-width:2}
+html.ne-dragging .ne-hover{display:none!important}
+html.ne-dragging *{cursor:copy}
